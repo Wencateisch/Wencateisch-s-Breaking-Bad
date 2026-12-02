@@ -14,6 +14,9 @@ The Breaking Bad logo and the search field stay pinned at the top while the
 content scrolls. The logo is stacked above the search, and the layout adapts
 from 320 px phones up to desktop.
 
+Clicking the logo returns to the Characters home view and scrolls to the top.
+On touch devices, swiping left or right moves between Characters and Episodes.
+
 ## Project
 
 The React app lives in `OneDrive/Documents/React/breaking-bad`.

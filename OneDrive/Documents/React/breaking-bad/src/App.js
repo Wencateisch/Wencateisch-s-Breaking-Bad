@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import Header from './components/ui/Header.js';
+import Header, { SECTIONS } from './components/ui/Header.js';
 import Search from './components/ui/Search.js';
 import CharacterGrid from './components/characters/CharacterGrid';
 import CharacterDetail from './components/characters/CharacterDetail';
@@ -15,6 +15,7 @@ import {
   episodes,
 } from './data/episodes';
 import { enableWaterRipple } from './utils/waterRipple';
+import { enableSectionSwipe } from './utils/sectionSwipe';
 import './App.css';
 
 const matchesFilter = (character, filter) => {
@@ -59,6 +60,7 @@ const App = () => {
   const [section, setSection] = useState('characters');
   const [season, setSeason] = useState('all');
   const [playing, setPlaying] = useState(null);
+  const [enterFrom, setEnterFrom] = useState(null);
 
   // Boot from the bundled encyclopedia, then quietly refresh from a live API
   // when one is configured. The UI never waits on the network.
@@ -106,12 +108,41 @@ const App = () => {
   const closeDetail = useCallback(() => setSelected(null), []);
   const closePlayer = useCallback(() => setPlaying(null), []);
 
-  const changeSection = useCallback((next) => {
+  const changeSection = useCallback((next, direction = null) => {
+    setEnterFrom(direction);
     setSection(next);
     setQuery('');
     setSelected(null);
     setPlaying(null);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
+
+  const goHome = useCallback(() => {
+    setEnterFrom(null);
+    setSection('characters');
+    setQuery('');
+    setFilter('all');
+    setSeason('all');
+    setSelected(null);
+    setPlaying(null);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  // Swiping left moves forward through the sections; swiping right moves back.
+  const handleSwipe = useCallback(
+    (direction) => {
+      const index = SECTIONS.findIndex((option) => option.id === section);
+      const next = SECTIONS[direction === 'left' ? index + 1 : index - 1];
+      if (!next) return;
+      changeSection(next.id, direction === 'left' ? 'right' : 'left');
+    },
+    [section, changeSection]
+  );
+
+  useEffect(() => {
+    if (selected || playing) return undefined;
+    return enableSectionSwipe(handleSwipe);
+  }, [selected, playing, handleSwipe]);
 
   useEffect(() => {
     document.title =
@@ -136,17 +167,25 @@ const App = () => {
       <Header
         section={section}
         onSectionChange={changeSection}
+        onHome={goHome}
         subtitle={isCharacters ? 'Character Encyclopedia' : 'Episode Guide'}
       >
         <Search
           key={section}
+          value={query}
           getQuery={setQuery}
           placeholder={isCharacters ? 'Search characters' : 'Search episodes'}
           ariaLabel={isCharacters ? 'Search characters' : 'Search episodes'}
         />
       </Header>
 
-      <main className="page">
+      <main
+        key={section}
+        className={`page${enterFrom ? ` page--from-${enterFrom}` : ''}`}
+        onAnimationEnd={(event) => {
+          if (event.target === event.currentTarget) setEnterFrom(null);
+        }}
+      >
         {isCharacters ? (
           <>
             <div className="page__intro">

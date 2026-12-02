@@ -2,17 +2,16 @@ import React, { useRef, useState } from 'react';
 import { CloseIcon, SearchIcon } from './Icons';
 
 const Search = ({
+  value = '',
   getQuery,
   placeholder = 'Search characters',
   ariaLabel = 'Search characters',
 }) => {
-  const [text, setText] = useState('');
   const [focused, setFocused] = useState(false);
   const inputRef = useRef(null);
 
-  const update = (value) => {
-    setText(value);
-    getQuery(value);
+  const update = (next) => {
+    getQuery(next);
   };
 
   const clear = () => {
@@ -37,12 +36,12 @@ const Search = ({
           className="search__input"
           placeholder={placeholder}
           aria-label={ariaLabel}
-          value={text}
+          value={value}
           onChange={(event) => update(event.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
         />
-        {text && (
+        {value && (
           <button
             type="button"
             className="search__clear"

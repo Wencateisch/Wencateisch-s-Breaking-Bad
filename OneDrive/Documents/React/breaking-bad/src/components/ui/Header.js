@@ -6,14 +6,19 @@ export const SECTIONS = [
   { id: 'episodes', label: 'Episodes' },
 ];
 
-const Header = ({ section, onSectionChange, subtitle, children }) => (
+const Header = ({ section, onSectionChange, onHome, subtitle, children }) => (
   <header className="app-bar">
     <div className="app-bar__inner">
       <div className="app-bar__main">
         <div className="app-bar__brand">
-          <span className="app-icon">
-            <img src={logo} alt="Breaking Bad" />
-          </span>
+          <button
+            type="button"
+            className="app-icon app-icon--button"
+            onClick={onHome}
+            aria-label="Go to the Breaking Bad homepage"
+          >
+            <img src={logo} alt="" />
+          </button>
           <span className="app-bar__meta">
             <span className="app-bar__subtitle">{subtitle}</span>
             <span className="app-bar__pill">Albuquerque</span>

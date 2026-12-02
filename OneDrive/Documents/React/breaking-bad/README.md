@@ -16,6 +16,12 @@ watch an official teaser or key scene from any of the 62 episodes.
 The logo, section switch, and search field stay pinned at the top of the
 viewport. The logo sits above the search on every screen size.
 
+Clicking the logo returns to the Characters home view, clearing the search,
+season, and status filters and scrolling to the top. On touch devices, swiping
+left or right on the content moves between Characters and Episodes, with a
+direction-aware transition; vertical scrolling and the search field are
+unaffected.
+
 ## Run it
 
 ```bash
@@ -45,6 +51,9 @@ npm run build  # production bundle in build/
 - `src/utils/waterRipple.js` — delegated pointer handling that drops a water
   ripple exactly where the cursor enters or the finger lands, then expands it to
   the farthest corner of the surface.
+- `src/utils/sectionSwipe.js` — touch-only horizontal swipe navigation between
+  Characters and Episodes. Vertical scrolling, search inputs, season tabs, and
+  open sheets are excluded, and the trailing click after a swipe is suppressed.
 - `src/App.css` — the iOS design system: warm sand-and-emerald light palette,
   system font stack, a pinned app bar with the centered green "Breaking Bad"
   brand mark stacked above the search field, a Characters/Episodes switch,

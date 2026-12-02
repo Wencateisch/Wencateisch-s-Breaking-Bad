@@ -117,9 +117,9 @@ const App = () => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  // The logo acts as a home button for whichever section is open.
   const goHome = useCallback(() => {
     setEnterFrom(null);
-    setSection('characters');
     setQuery('');
     setFilter('all');
     setSeason('all');

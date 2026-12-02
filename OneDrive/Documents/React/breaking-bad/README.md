@@ -16,11 +16,11 @@ watch an official teaser or key scene from any of the 62 episodes.
 The logo, section switch, and search field stay pinned at the top of the
 viewport. The logo sits above the search on every screen size.
 
-Clicking the logo returns to the Characters home view, clearing the search,
-season, and status filters and scrolling to the top. On touch devices, swiping
-left or right on the content moves between Characters and Episodes, with a
-direction-aware transition; vertical scrolling and the search field are
-unaffected.
+Clicking the logo returns to the top of the section that is open — Characters
+or Episodes — clearing its search, season, and status filters and closing any
+open sheet. On touch devices, swiping left or right on the content moves
+between Characters and Episodes, with a direction-aware transition; vertical
+scrolling and the search field are unaffected.
 
 ## Run it
 

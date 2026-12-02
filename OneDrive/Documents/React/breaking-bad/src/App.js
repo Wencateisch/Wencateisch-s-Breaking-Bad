@@ -83,7 +83,9 @@ const App = () => {
 
   return (
     <div className="app-container">
-      <Header />
+      <Header>
+        <Search getQuery={setQuery} />
+      </Header>
 
       <main className="page">
         <div className="page__intro">
@@ -99,8 +101,6 @@ const App = () => {
             <span>{bcsCount} cross over to Better Call Saul</span>
           </div>
         </div>
-
-        <Search getQuery={setQuery} />
 
         <CharacterGrid
           items={visibleCharacters}

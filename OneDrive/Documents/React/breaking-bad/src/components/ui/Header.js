@@ -1,16 +1,19 @@
 import React from 'react';
 import logo from '../../img/logo.png';
 
-const Header = () => (
-  <header className="nav-bar">
-    <div className="nav-bar__inner">
-      <div className="nav-bar__brand">
+const Header = ({ children }) => (
+  <header className="app-bar">
+    <div className="app-bar__inner">
+      <div className="app-bar__brand">
         <span className="app-icon">
           <img src={logo} alt="Breaking Bad" />
         </span>
+        <span className="app-bar__meta">
+          <span className="app-bar__subtitle">Character Encyclopedia</span>
+          <span className="app-bar__pill">Albuquerque</span>
+        </span>
       </div>
-      <span className="nav-bar__subtitle">Character Encyclopedia</span>
-      <span className="nav-bar__pill">Albuquerque</span>
+      <div className="app-bar__search">{children}</div>
     </div>
   </header>
 );

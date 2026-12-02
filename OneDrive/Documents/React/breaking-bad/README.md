@@ -27,9 +27,10 @@ npm run build  # production bundle in build/
   ripple exactly where the cursor enters or the finger lands, then expands it to
   the farthest corner of the surface.
 - `src/App.css` — the iOS design system: warm sand-and-emerald light palette,
-  system font stack, centered hero, oversized green "Breaking Bad" brand mark,
-  segmented control, continuous-corner cards, sheet presentation, safe-area
-  padding, and the expanding water-ripple effect.
+  system font stack, a pinned app bar with the centered green "Breaking Bad"
+  brand mark stacked above the search field, segmented control,
+  continuous-corner cards, sheet presentation, safe-area padding, and the
+  expanding water-ripple effect.
 
 ## Live API configuration
 

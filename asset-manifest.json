@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/Wencateisch-s-Breaking-Bad/static/css/main.a5f131a8.css",
-    "main.js": "/Wencateisch-s-Breaking-Bad/static/js/main.8b9b900c.js",
+    "main.css": "/Wencateisch-s-Breaking-Bad/static/css/main.ac807a08.css",
+    "main.js": "/Wencateisch-s-Breaking-Bad/static/js/main.6de40287.js",
     "static/media/logo.png": "/Wencateisch-s-Breaking-Bad/static/media/logo.e6ecab4407f10ecd02bd.png",
     "index.html": "/Wencateisch-s-Breaking-Bad/index.html",
-    "main.a5f131a8.css.map": "/Wencateisch-s-Breaking-Bad/static/css/main.a5f131a8.css.map",
-    "main.8b9b900c.js.map": "/Wencateisch-s-Breaking-Bad/static/js/main.8b9b900c.js.map"
+    "main.ac807a08.css.map": "/Wencateisch-s-Breaking-Bad/static/css/main.ac807a08.css.map",
+    "main.6de40287.js.map": "/Wencateisch-s-Breaking-Bad/static/js/main.6de40287.js.map"
   },
   "entrypoints": [
-    "static/css/main.a5f131a8.css",
-    "static/js/main.8b9b900c.js"
+    "static/css/main.ac807a08.css",
+    "static/js/main.6de40287.js"
   ]
 }

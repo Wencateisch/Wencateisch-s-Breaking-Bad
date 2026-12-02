@@ -35,6 +35,33 @@ export const ChevronIcon = (props) => (
   </svg>
 );
 
+export const PlayIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+    <path
+      d="M8.4 5.4a1 1 0 0 1 1.53-.85l9.1 5.75a1 1 0 0 1 0 1.7l-9.1 5.75a1 1 0 0 1-1.53-.85V5.4Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+export const ExternalIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+    <path
+      d="M14 4.5h5.5V10M19.2 4.8 11 13"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M18.5 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2h4.5"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 export const EmptyIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
     <rect

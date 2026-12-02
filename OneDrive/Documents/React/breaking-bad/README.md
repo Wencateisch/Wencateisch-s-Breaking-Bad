@@ -1,8 +1,20 @@
-# Breaking Bad — Character Encyclopedia
+# Breaking Bad — Character Encyclopedia & Episode Guide
 
-An iOS-inspired React app for exploring the cast of **Breaking Bad** and
-**Better Call Saul**: portraits, nicknames, descriptions, actors, occupations,
-status, and cross-over appearances.
+An iOS-inspired React app for exploring **Breaking Bad**: browse the cast of
+**Breaking Bad** and **Better Call Saul** (portraits, nicknames, descriptions,
+actors, occupations, status, cross-overs), then switch to the episode guide and
+watch an official teaser or key scene from any of the 62 episodes.
+
+## Sections
+
+- **Characters** — the searchable, filterable encyclopedia.
+- **Episodes** — season tabs (All, S1–S5), episode stills, air dates, runtimes,
+  summaries, and an in-app player. Every episode links to an official upload
+  from the *Breaking Bad & Beyond* YouTube channel; episodes without a teaser
+  use an official scene from the same episode and are labelled accordingly.
+
+The logo, section switch, and search field stay pinned at the top of the
+viewport. The logo sits above the search on every screen size.
 
 ## Run it
 
@@ -18,6 +30,13 @@ npm run build  # production bundle in build/
   record has a name, nickname, actor, status, occupation, description and a
   portrait bundled under `public/images/characters` (sourced from the Breaking
   Bad Wiki), so images never depend on an external CDN at runtime.
+- `src/data/episodes.js` — all 62 episodes with season, number, air date,
+  runtime, summary, and a locally bundled still under `public/images/episodes`
+  (titles, dates, and stills from TVMaze). Each record carries an official
+  YouTube video ID, validated through YouTube's oEmbed endpoint, plus helpers
+  for the embed and search URLs.
+- `src/components/episodes/` — the season tabs, episode list, and the sheet
+  player with a 16:9 `youtube-nocookie.com` embed and a direct YouTube link.
 - `src/services/charactersApi.js` — optional live-API adapter. It boots from the
   bundled data instantly and refreshes from `GET {REACT_APP_API_BASE_URL}/characters`
   in the background when a base URL is configured.
@@ -28,9 +47,17 @@ npm run build  # production bundle in build/
   the farthest corner of the surface.
 - `src/App.css` — the iOS design system: warm sand-and-emerald light palette,
   system font stack, a pinned app bar with the centered green "Breaking Bad"
-  brand mark stacked above the search field, segmented control,
-  continuous-corner cards, sheet presentation, safe-area padding, and the
-  expanding water-ripple effect.
+  brand mark stacked above the search field, a Characters/Episodes switch,
+  segmented controls, continuous-corner cards, sheet presentation, safe-area
+  padding, and the expanding water-ripple effect.
+
+## Video sources
+
+Episode videos are official uploads from the *Breaking Bad & Beyond* YouTube
+channel. Each ID was resolved through YouTube's oEmbed endpoint and matched to
+its episode before being committed, so the guide never embeds fan re-uploads or
+trailers from a different episode. The player uses `youtube-nocookie.com`; an
+"Open on YouTube" link is always available if a video is region-restricted.
 
 ## Live API configuration
 

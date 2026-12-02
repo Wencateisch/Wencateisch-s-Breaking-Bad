@@ -118,6 +118,18 @@ img {
   max-width: 100%;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .app-container {
   position: relative;
   z-index: 1;
@@ -151,6 +163,15 @@ img {
   margin: 0 auto;
   padding: 10px clamp(14px, 3vw, 24px) 12px;
   text-align: center;
+}
+
+.app-bar__main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
 }
 
 .app-bar__brand {
@@ -212,6 +233,24 @@ img {
   color: #8a5514;
   background: rgba(201, 130, 47, 0.16);
   border-radius: 999px;
+}
+
+/* Section switch: compact segmented control on the logo row so the pinned bar
+   stays short. On phones it drops beneath the logo. */
+.segmented--sections {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  flex: 0 0 auto;
+  padding: 2px;
+  border-radius: 10px;
+  transform: translateY(-50%);
+}
+
+.segmented--sections .segmented__item {
+  padding: 5px 18px;
+  font-size: 12.5px;
+  border-radius: 8px;
 }
 
 .app-bar__search {
@@ -904,6 +943,409 @@ img {
   color: var(--tint);
 }
 
+/* ---------------------------------------------------------------- Episodes */
+
+.season-tabs {
+  display: flex;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.season-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.season-tab {
+  flex: 0 0 auto;
+  min-width: 44px;
+  padding: 7px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4d5852;
+  background: var(--fill);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.season-tab.is-active {
+  color: #ffffff;
+  background: var(--tint);
+  box-shadow: 0 4px 14px rgba(31, 122, 77, 0.26);
+}
+
+.season-tab:hover:not(.is-active) {
+  color: var(--text);
+  background: var(--fill-strong);
+}
+
+.episode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: card-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.episode-card {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 9px;
+  text-align: left;
+  background: var(--surface);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.episode-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.episode-card:active {
+  transform: scale(0.992);
+}
+
+.episode-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(135deg, #efe7da, #e2d6c4);
+  border-radius: 12px;
+}
+
+.episode-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.episode-card:hover .episode-card__media img {
+  transform: scale(1.05);
+}
+
+.episode-card__fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(145deg, #12864a, #0a3d24);
+}
+
+.episode-card__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.34),
+    rgba(0, 0, 0, 0) 55%
+  );
+}
+
+.episode-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #ffffff;
+  background: rgba(17, 24, 20, 0.5);
+  border: 0.5px solid rgba(255, 255, 255, 0.34);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.episode-card__play svg {
+  width: 13px;
+  height: 13px;
+  margin-left: 1px;
+}
+
+.episode-card:hover .episode-card__play {
+  background: rgba(11, 122, 63, 0.88);
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.episode-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-right: 6px;
+}
+
+.episode-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.episode-card__code {
+  color: var(--tint);
+}
+
+.episode-card__dot {
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.episode-card__kind {
+  overflow: hidden;
+  color: var(--text-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.episode-card__title {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.episode-card__sub {
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.episode-card__summary {
+  display: -webkit-box;
+  margin-top: 3px;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--text-tertiary);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.empty-state__action {
+  margin-top: 14px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tint);
+  background: var(--tint-soft);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.empty-state__action:hover {
+  background: rgba(31, 122, 77, 0.2);
+}
+
+/* ------------------------------------------------------------ Video player */
+
+.player-backdrop {
+  z-index: 110;
+}
+
+.player-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border-radius: 26px 26px 0 0;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.28);
+  animation: sheet-up 0.36s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.player-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px 14px;
+}
+
+.player-sheet__heading {
+  min-width: 0;
+}
+
+.player-sheet__eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--tint);
+}
+
+.player-sheet__heading h2 {
+  margin-top: 4px;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+}
+
+.player-sheet__meta {
+  display: block;
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.player-sheet__close {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--text-secondary);
+  background: var(--fill);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.player-sheet__close:hover {
+  color: var(--text);
+  background: var(--fill-strong);
+}
+
+.player-sheet__close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.player-sheet__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0c1410;
+}
+
+.player-sheet__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.player-sheet__unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.player-sheet__unavailable-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.player-sheet__unavailable-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.player-sheet__unavailable p {
+  font-size: 13.5px;
+}
+
+.player-sheet__body {
+  padding: 16px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+}
+
+.player-sheet__summary {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.player-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+
+.player-sheet__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--tint);
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.player-sheet__link:hover {
+  background: #17613d;
+}
+
+.player-sheet__link svg {
+  width: 14px;
+  height: 14px;
+}
+
+.player-sheet__source {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
 /* ------------------------------------------------------------- Animations */
 
 @keyframes spin {
@@ -981,6 +1423,11 @@ img {
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
   }
 
+  .player-sheet {
+    border-radius: 28px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+  }
+
   .sheet__grabber {
     display: none;
   }
@@ -996,6 +1443,16 @@ img {
   .app-bar__inner {
     gap: 10px;
     padding: 8px 14px;
+  }
+
+  .app-bar__main {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .segmented--sections {
+    position: static;
+    transform: none;
   }
 
   .app-icon {
@@ -1052,6 +1509,38 @@ img {
   .sheet__description {
     font-size: 15px;
   }
+
+  .episode-card {
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 12px;
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .episode-card__title {
+    font-size: 14.5px;
+  }
+
+  .episode-card__summary {
+    font-size: 11.5px;
+  }
+
+  .episode-card__play {
+    width: 30px;
+    height: 30px;
+  }
+
+  .player-sheet__head {
+    padding: 16px 18px 12px;
+  }
+
+  .player-sheet__body {
+    padding: 14px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .player-sheet__summary {
+    font-size: 13.5px;
+  }
 }
 
 @media (max-width: 520px) {
@@ -1073,6 +1562,17 @@ img {
     width: 100%;
     margin-left: 0;
     text-align: right;
+  }
+
+  .season-tabs {
+    width: 100%;
+  }
+
+  .season-tab {
+    flex: 1 0 auto;
+    min-width: 0;
+    padding: 7px 10px;
+    text-align: center;
   }
 }
 
@@ -1102,6 +1602,32 @@ img {
 
   .search__input {
     padding: 0 6px;
+  }
+
+  .segmented--sections .segmented__item {
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
+  .episode-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .episode-card__summary {
+    display: none;
+  }
+
+  .episode-card__sub {
+    font-size: 11.5px;
+  }
+}
+
+/* Short laptop screens: trim the video stage so the sheet actions stay visible
+   without scrolling. The YouTube player letterboxes inside the frame. */
+@media (min-width: 700px) and (max-height: 780px) {
+  .player-sheet__stage {
+    aspect-ratio: 16 / 7.4;
   }
 }
 

@@ -1,18 +1,46 @@
 import React from 'react';
 import logo from '../../img/logo.png';
 
-const Header = ({ children }) => (
+export const SECTIONS = [
+  { id: 'characters', label: 'Characters' },
+  { id: 'episodes', label: 'Episodes' },
+];
+
+const Header = ({ section, onSectionChange, subtitle, children }) => (
   <header className="app-bar">
     <div className="app-bar__inner">
-      <div className="app-bar__brand">
-        <span className="app-icon">
-          <img src={logo} alt="Breaking Bad" />
-        </span>
-        <span className="app-bar__meta">
-          <span className="app-bar__subtitle">Character Encyclopedia</span>
-          <span className="app-bar__pill">Albuquerque</span>
-        </span>
+      <div className="app-bar__main">
+        <div className="app-bar__brand">
+          <span className="app-icon">
+            <img src={logo} alt="Breaking Bad" />
+          </span>
+          <span className="app-bar__meta">
+            <span className="app-bar__subtitle">{subtitle}</span>
+            <span className="app-bar__pill">Albuquerque</span>
+          </span>
+        </div>
+
+        <div
+          className="segmented segmented--sections"
+          role="group"
+          aria-label="Choose a section"
+        >
+          {SECTIONS.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              className={`segmented__item ${
+                section === option.id ? 'is-active' : ''
+              }`}
+              aria-pressed={section === option.id}
+              onClick={() => onSectionChange(option.id)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
       </div>
+
       <div className="app-bar__search">{children}</div>
     </div>
   </header>

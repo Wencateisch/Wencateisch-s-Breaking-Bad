@@ -1,7 +1,11 @@
 import React, { useRef, useState } from 'react';
 import { CloseIcon, SearchIcon } from './Icons';
 
-const Search = ({ getQuery }) => {
+const Search = ({
+  getQuery,
+  placeholder = 'Search characters',
+  ariaLabel = 'Search characters',
+}) => {
   const [text, setText] = useState('');
   const [focused, setFocused] = useState(false);
   const inputRef = useRef(null);
@@ -31,8 +35,8 @@ const Search = ({ getQuery }) => {
           type="search"
           inputMode="search"
           className="search__input"
-          placeholder="Search characters"
-          aria-label="Search characters"
+          placeholder={placeholder}
+          aria-label={ariaLabel}
           value={text}
           onChange={(event) => update(event.target.value)}
           onFocus={() => setFocused(true)}

@@ -1,20 +1,61 @@
-import React, {useState} from 'react'
+import React, { useRef, useState } from 'react';
+import { CloseIcon, SearchIcon } from './Icons';
 
-const Search = ({getQuery}) => {
-    const [text, setText]  = useState('')
-    const onChange = (q) => {
-        setText(q)
-        getQuery(q)
-    }
+const Search = ({ getQuery }) => {
+  const [text, setText] = useState('');
+  const [focused, setFocused] = useState(false);
+  const inputRef = useRef(null);
 
+  const update = (value) => {
+    setText(value);
+    getQuery(value);
+  };
+
+  const clear = () => {
+    update('');
+    inputRef.current?.focus();
+  };
+
+  const cancel = () => {
+    update('');
+    inputRef.current?.blur();
+    setFocused(false);
+  };
 
   return (
-    <section className='search'>
-        <form>
-            <input type='text' className='form-control' placeholder='Search Characters' value={text} onChange={(e) => onChange(e.target.value)} autoFocus />
-        </form>
-    </section>
-  )
-}
+    <div className={`search ${focused ? 'is-focused' : ''}`}>
+      <div className="search__field">
+        <SearchIcon className="search__icon" />
+        <input
+          ref={inputRef}
+          type="search"
+          inputMode="search"
+          className="search__input"
+          placeholder="Search characters"
+          aria-label="Search characters"
+          value={text}
+          onChange={(event) => update(event.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+        />
+        {text && (
+          <button
+            type="button"
+            className="search__clear"
+            aria-label="Clear search"
+            onClick={clear}
+          >
+            <CloseIcon className="search__clear-icon" />
+          </button>
+        )}
+      </div>
+      {focused && (
+        <button type="button" className="search__cancel" onMouseDown={(e) => e.preventDefault()} onClick={cancel}>
+          Cancel
+        </button>
+      )}
+    </div>
+  );
+};
 
-export default Search
+export default Search;

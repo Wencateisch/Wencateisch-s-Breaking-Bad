@@ -1,11 +1,10 @@
-import React from 'react'
-import spinner from '../../img/spinner.gif'
+import React from 'react';
 
-const Spinner = () => {
-  return (
-    <img src={spinner} style={{width:'200', margin:'auto', display: 'block'}}
-    alt='Loading' />
-  )
-}
+const Spinner = ({ label = 'Loading characters' }) => (
+  <div className="spinner-container" role="status" aria-live="polite">
+    <span className="spinner" aria-hidden="true" />
+    <span className="loading-text">{label}…</span>
+  </div>
+);
 
-export default Spinner
+export default Spinner;

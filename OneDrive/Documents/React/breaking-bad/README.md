@@ -1,70 +1,71 @@
-# Getting Started with Create React App
+# Breaking Bad — Character Encyclopedia
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An iOS-inspired React app for exploring the cast of **Breaking Bad** and
+**Better Call Saul**: portraits, nicknames, descriptions, actors, occupations,
+status, and cross-over appearances.
 
-## Available Scripts
+## Run it
 
-In the project directory, you can run:
+```bash
+npm install
+npm start      # http://localhost:3000
+npm run build  # production bundle in build/
+```
 
-### `npm start`
+## What is inside
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- `src/data/characters.js` — the bundled encyclopedia (29 characters). Each
+  record has a name, nickname, actor, status, occupation, description and a
+  portrait bundled under `public/images/characters` (sourced from the Breaking
+  Bad Wiki), so images never depend on an external CDN at runtime.
+- `src/services/charactersApi.js` — optional live-API adapter. It boots from the
+  bundled data instantly and refreshes from `GET {REACT_APP_API_BASE_URL}/characters`
+  in the background when a base URL is configured.
+- `src/components/characters/CharacterDetail.js` — the iOS-style detail sheet
+  (portrait, description, grouped info list).
+- `src/utils/waterRipple.js` — delegated pointer handling that drops a water
+  ripple exactly where the cursor enters or the finger lands, then expands it to
+  the farthest corner of the surface.
+- `src/App.css` — the iOS design system: warm sand-and-emerald light palette,
+  system font stack, centered hero, oversized green "Breaking Bad" brand mark,
+  segmented control, continuous-corner cards, sheet presentation, safe-area
+  padding, and the expanding water-ripple effect.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Live API configuration
 
-### `npm test`
+Create `.env` in the project root:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+REACT_APP_API_BASE_URL=https://your-character-api.example.com/api
+REACT_APP_API_KEY=your-key
+```
 
-### `npm run build`
+The endpoint must expose `GET {base}/characters`. Accepted response shapes:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```json
+[{ "name": "Walter White", "img": "…", "description": "…" }]
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```json
+{ "characters": [] }
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```json
+{ "data": [] }
+```
 
-### `npm run eject`
+Records are merged with the bundled encyclopedia by name, so a partial API
+response still renders complete cards. If the API is missing or unreachable,
+the app silently falls back to the bundled data.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+> The previously used `breakingbadapi.com` domain no longer resolves, and the
+> `api.apievangelist.com/v1/guide` endpoint returns API-governance research
+> (Pro tier only), not character records. That is why character data is bundled.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Deploy
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run deploy
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+`predeploy` builds first and publishes the `build/` folder with `gh-pages`.
